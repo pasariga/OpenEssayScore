@@ -2,6 +2,8 @@
 
 # OpenEssayScore
 
+[离线比较两套预测](docs/paired-comparison.md)：无需权重和作文正文，用合成数据查看按篇与按题等权时结论为何可能反转。
+
 [English](README.md) · [简体中文](README.zh-CN.md)
 
 **用 CPU 复现中文作文评分的研究流程。**

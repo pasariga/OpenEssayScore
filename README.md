@@ -2,6 +2,8 @@
 
 # OpenEssayScore
 
+[Compare two prediction sets offline](docs/paired-comparison.md) — run a synthetic prompt-weight reversal without student text or weights.
+
 [English](README.md) · [简体中文](README.zh-CN.md)
 
 **Reproducible Chinese essay scoring on CPU.**
