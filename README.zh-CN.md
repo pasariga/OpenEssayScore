@@ -46,7 +46,14 @@ flowchart TD
 
 ## 安装与 CPU 调用
 
-建议 Linux、Python 3.11（已验证），支持的依赖范围为 Python 3.11–3.12。尚未发布 PyPI 包，请从源码安装。
+只想比较两份预测结果？从 [GitHub 0.1.2 发行页](https://github.com/pasariga/OpenEssayScore/releases/tag/v0.1.2) 下载 wheel。请在已激活的 Python 3.11 或 3.12 虚拟环境中，进入下载目录执行：
+
+```bash
+python -m pip install ./openessayscore-0.1.2-py3-none-any.whl
+openessayscore compare-demo --format markdown
+```
+
+0.1.2 的此流程已在 Linux x86-64 验证，Windows 和 macOS 未验证。无 PyPI 发行；演示不需要私有权重或学生数据。若要开发或运行仓库测试，再从源码安装：
 
 ```bash
 git clone https://github.com/pasariga/OpenEssayScore.git

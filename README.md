@@ -38,7 +38,14 @@ The selected scorer requires no GPU, PyTorch, BGE, or remote model API. Semantic
 
 ## Install and run
 
-Verified with Linux/Python 3.11; dependency range is Python 3.11–3.12. Not published to PyPI.
+To compare prediction files without a source checkout, download the wheel from the [GitHub 0.1.2 release](https://github.com/pasariga/OpenEssayScore/releases/tag/v0.1.2). In an active Python 3.11 or 3.12 virtual environment, run from the download directory:
+
+```bash
+python -m pip install ./openessayscore-0.1.2-py3-none-any.whl
+openessayscore compare-demo --format markdown
+```
+
+This release was tested on Linux x86-64, not Windows or macOS. There is no PyPI release. The demo needs no private weights or student data. For development or repository tests, use a source checkout instead:
 
 ```bash
 git clone https://github.com/pasariga/OpenEssayScore.git
