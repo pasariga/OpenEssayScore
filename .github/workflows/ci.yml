@@ -20,6 +20,20 @@ jobs:
       - run: python -m pytest -q
       - run: python examples/synthetic_demo.py
       - run: python -m build
+      - name: Verify source distribution includes its test helpers
+        run: |
+          python - <<'PYCODE'
+          from pathlib import Path
+          import tarfile
+
+          sdists = list(Path("dist").glob("*.tar.gz"))
+          assert len(sdists) == 1, f"Expected one source distribution, got {sdists}"
+          required = {"tools/backup.py", "tools/docker_hardlimit.py", "tools/release_guard.py"}
+          with tarfile.open(sdists[0], "r:gz") as archive:
+              paths = {member.name.split("/", 1)[-1] for member in archive.getmembers() if member.isfile()}
+          missing = required - paths
+          assert not missing, f"Source distribution lacks test helpers: {sorted(missing)}"
+          PYCODE
       - run: python -m twine check dist/*
       - name: Install wheel in a fresh virtual environment
         run: |
